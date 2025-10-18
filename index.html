@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student ID Card - Ahnaf Alam Faiyaz</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap');
+        
+        .id-card {
+            width: 100%;
+            max-width: 280px; /* Narrower Width */
+            height: 450px; /* Longer Length */
+            background-color: #ff7700;
+            font-family: 'Inter', sans-serif;
+            box-shadow: 0 10px 25px rgb(23, 10, 10);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #000000;
+        }
+
+        /* Diagonal Accent Graphic */
+        .id-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 150%;
+            height: 150%;
+            background: linear-gradient(135deg, #b00707 0%, #02388f 100%);
+            transform: translate(25%, -25%) rotate(45deg);
+            opacity: 0.1;
+            z-index: 10;
+        }
+
+        .card-content {
+            position: relative;
+            z-index: 20;
+            padding: 15px 10px; /* Adjusted padding for vertical card */
+            display: flex;
+            flex-direction: column; /* Stacks content vertically */
+            align-items: center; /* Centers items like the photo */
+            gap: 15px;
+            height: calc(100% - 32px); /* Calc space minus header */
+        }
+
+        .photo {
+            width: 120px; /* Larger photo */
+            height: 120px; /* Larger photo */
+            min-width: 120px;
+            border: 3px solid #0c0000;
+            border-radius: 50%; /* Made Round */
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .barcode-text {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 9px;
+            letter-spacing: 1px;
+        }
+        
+        /* Barcode Placeholder Styling */
+        .barcode {
+            width: 100%;
+            height: 25px;
+            background: repeating-linear-gradient(
+                90deg,
+                #1F2937,
+                #1F2937 2px,
+                #ffffff 2px,
+                #ffffff 3px
+            );
+            transform: scaleY(0.8);
+            margin-top: 5px;
+        }
+
+        /* Specific styles for the details section */
+        .details-grid {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 2fr; /* Value columns get more space */
+            gap: 5px 10px;
+            text-align: left;
+            padding: 0 15px;
+        }
+        
+        .sig-container {
+            width: 100%;
+            text-align: right;
+            padding: 10px 15px 0 15px;
+            margin-top: auto; /* Pushes the signature to the bottom */
+        }
+        
+        @media (max-width: 500px) {
+            .id-card {
+                height: 400px;
+                max-width: 90vw;
+            }
+            .photo {
+                width: 100px;
+                height: 100px;
+                min-width: 100px;
+            }
+            .header-text {
+                font-size: 11px;
+            }
+        }
+
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+
+    <div class="id-card rounded-xl">
+        
+        <!-- Header Strip -->
+        <div class="bg-indigo-600 p-2 text-white flex justify-between items-center z-30 relative shadow-md">
+            <div class="text-xs font-semibold uppercase tracking-wider header-text">
+                Scholars' School & college
+            </div>
+            <div class="text-xs font-light header-text">
+                Valid until jan-2026
+            </div>
+        </div>
+
+        <div class="card-content">
+            <!-- Photo -->
+            <img 
+                src="media\faiyAZ14.2.jpeg" 
+                alt="Student Photo" 
+                class="photo"
+                onerror="this.onerror=null;this.src='https://placehold.co/120x120/B794F4/ffffff?text=Photo';" 
+            >
+            
+            <!-- Details -->
+            <div class="w-full">
+                <h1 class="text-xl font-bold text-black-800 leading-tight text-center">
+                    Ahnaf Alam Faiyaz
+                </h1>
+                <p class="text-sm text-gray-700 mt-1 mb-5 font-medium text-center">
+                    Class VIII Batch-2025
+                </p>
+
+                <div class="details-grid text-sm">
+                    <div class="text-Black-500 font-medium">ID No:</div>
+                    <div class="font-semibold text-black-800">20015671</div>
+                    
+                    <div class="text-black-500 font-medium">DOB:</div>
+                    <div class="font-semibold text-Black-800">26-08-2012</div>
+                    
+                    <div class="text-Black-500 font-medium">Blood:</div>
+                    <div class="font-semibold text-Black-800">A+</div>
+
+                    <div class="text-Black-500 font-medium">Phone:</div>
+                    <div class="font-semibold text-Black-800">01811426322</div>
+                </div>
+
+                <!-- Signature Placeholder -->
+                <div class="sig-container text-xs text-gray-500 mt-5 pt-1 border-t border-gray-200">
+                    <span class="font-mono italic text-indigo-700">A. A. Faiyaz</span>
+                    <br>
+                    Student Signature
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer / Barcode Area -->
+        <div class="absolute bottom-0 left-0 w-full p-2 bg-gray-50 z-30">
+            <div class="flex justify-between items-center px-2">
+                <div class="barcode w-2/3"></div>
+                <div class="barcode-text text-gray-700">
+                    *QU20245103*
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</body>
+</html>
